@@ -384,14 +384,18 @@ def print_summary(df, fit, est_share, true_share):
     print("=" * 60)
     print(f"  Predicts weekly sales          : yes, holdout R2 {fit['holdout_r2']:.4f}, "
           f"MAPE {fit['holdout_mape']:.2f}%")
-    print( "  Recovers adstock decay         : on the four largest channels yes.")
+    print( "  Recovers adstock decay         : yes on TV, Digital, Search and Social.")
     print( "                                   On OOH and Email it is simply wrong.")
-    print( "  Recovers channel-level ROAS    : only for the largest channels.")
-    print( "                                   Errors above 80% on Digital, OOH and Email.")
+    print( "                                   Note OOH is the 2nd largest channel by")
+    print( "                                   spend, so this is not a size effect.")
+    print( "  Recovers channel-level ROAS    : only TV (-23%) and Search (+47%) land")
+    print( "                                   anywhere near. Digital, Social, OOH and")
+    print( "                                   Email are all off by more than 80%.")
     print(f"  Recovers the base/media split  : no. Estimated {100*est_share:.0f}% "
           f"against a true {100*true_share:.0f}%")
     print()
-    print("  So: usable for forecasting and for ranking the largest channels.")
+    print("  So: usable for forecasting weekly sales. Not usable for ranking")
+    print("  channels by ROAS, since only two of six land anywhere near.")
     print("  Not usable as a precise budget allocator, and no budget")
     print("  reallocation is published here for that reason.")
 

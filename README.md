@@ -44,7 +44,7 @@ So it predicts weekly sales very well. The interesting part is what happens when
 | OOH | 0.00 | 0.60 |
 | Email | 0.32 | 0.10 |
 
-Close on the four largest channels. On OOH and Email it is simply wrong.
+Close on TV, Digital, Search and Social. On OOH and Email it is simply wrong. Worth noting that OOH is the second largest channel by spend, so this is not a case of small channels being noisy; size does not predict which ones the model gets right.
 
 **ROAS recovery**
 
@@ -85,7 +85,9 @@ Holdout accuracy is flat across the first three rows. The implied media share mo
 
 ## What I would and would not use this for
 
-**Would:** forecasting weekly sales, ranking the largest channels, sizing the rough magnitude of carry-over on TV.
+**Would:** forecasting weekly sales, and sizing the rough magnitude of carry-over on TV, Digital, Search and Social.
+
+**Would not:** rank channels by ROAS. Only TV and Search land anywhere near the truth, and the four that miss are off by more than 80%. An earlier version of this README said the model was usable for "ranking the largest channels", which the ROAS table above does not support.
 
 **Would not:** setting a budget. No budget reallocation is published in this repo, because a model that misses OOH ROAS by 98% has no business telling anyone where to move money. An earlier version of this project did publish one. Removing it is the single biggest improvement here.
 
